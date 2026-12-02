@@ -1,52 +1,87 @@
-import pandas as pd
-import pytest
+"""ทดสอบตรรกะใน portfolio_core.py — รันด้วย `pytest -q` หรือ `python test_logic.py`"""
+import numpy as np
 import portfolio_core as pc
 
-
-def test_reference_loads():
-    ref = pc.load_reference()
-    assert len(ref) >= 10 and ref["ticker"].is_unique
+A = pc.load_assets()
 
 
-def test_profiles_sum_to_one():
-    for name, t in pc.PROFILES.items():
-        assert sum(t.values()) == pytest.approx(1.0), name
+def test_assets_loaded():
+    assert len(A) >= 15
+    assert A["asset_id"].is_unique
+    assert A["liquidity"].between(1, 5).all()
+    assert (A["volatility"] > 0).all()
 
 
-def test_risk_profile_bounds():
-    assert pc.risk_profile([1] * 5) == "Conservative"
-    assert pc.risk_profile([4] * 5) == "Aggressive"
-    with pytest.raises(ValueError):
-        pc.risk_profile([0, 1, 2, 3, 4])
+def test_sample_portfolios_valid():
+    for name, w in pc.SAMPLE_PORTFOLIOS.items():
+        assert pc.validate_weights(w, A) == [], name
+        assert abs(sum(w.values()) - 100) < 1e-9
 
 
-def _holdings():
-    return pd.DataFrame({"ticker": ["VOO", "BND"], "units": [10, 20],
-                         "asset_class": ["Equity", "Bond"], "currency": ["USD", "USD"]})
+def test_risk_ordering():
+    s = {k: pc.portfolio_stats(w, A) for k, w in pc.SAMPLE_PORTFOLIOS.items()}
+    assert s["low"]["volatility"] < s["medium"]["volatility"] < s["high"]["volatility"]
+    assert s["low"]["exp_return"] < s["medium"]["exp_return"] < s["high"]["exp_return"]
 
 
-def test_portfolio_value_and_weights():
-    t = pc.portfolio_table(_holdings(), {"VOO": 500, "BND": 75}, usdthb=35)
-    assert t["value_thb"].sum() == pytest.approx((5000 + 1500) * 35)
-    assert t["weight"].sum() == pytest.approx(1.0)
+def test_diversification_reduces_risk():
+    w = pc.SAMPLE_PORTFOLIOS["medium"]
+    st = pc.portfolio_stats(w, A)
+    naive = sum(w[k] / 100 * A.loc[k, "volatility"] for k in w)
+    assert 0 < st["volatility"] < naive
 
 
-def test_missing_price_raises():
-    with pytest.raises(ValueError):
-        pc.portfolio_table(_holdings(), {"VOO": 500}, 35)
+def test_weights_must_sum_100():
+    assert any("100%" in e for e in pc.validate_weights({"EQ_TH": 50}, A))
 
 
-def test_rebalance_trades_net_zero():
-    t = pc.portfolio_table(_holdings(), {"VOO": 500, "BND": 75}, 35)
-    plan = pc.rebalance_plan(t, "Balanced", cash_thb=10000)
-    assert plan["trade_thb"].sum() == pytest.approx(0, abs=1e-6)
+def test_group_cap_no_double_count():
+    # ทองสามรูปแบบรวมกันเกิน 20% ต้องถูกจับ แม้แต่ละตัวไม่เกิน
+    w = {"BOND_GOV": 60, "GOLD_BAR": 14, "GOLD_ORN": 13, "GOLD_FUND": 13}
+    assert any("gold" in e for e in pc.validate_weights(w, A))
+    assert pc.group_weights(w, A)["gold"] == 40
 
 
-def test_expected_stats_and_monte_carlo():
-    ref = pc.load_reference()
-    w = pd.Series({"VOO": 0.6, "BND": 0.4})
-    mu, sig = pc.expected_stats(w, ref)
-    assert 0.04 < mu < 0.085 and 0 < sig < 0.16
-    mc = pc.monte_carlo(100000, 5000, 10, mu, sig, n=500)
-    assert (mc["p10"] <= mc["p50"]).all() and (mc["p50"] <= mc["p90"]).all()
-    assert len(mc) == 11
+def test_crypto_cap():
+    w = {"BOND_GOV": 70, "CRYPTO_BTC": 15, "CRYPTO_ETH": 15}
+    assert any("crypto" in e for e in pc.validate_weights(w, A))
+
+
+def test_unknown_and_negative():
+    assert pc.validate_weights({"XXX": 100}, A)
+    assert any("ติดลบ" in e for e in pc.validate_weights({"EQ_TH": 110, "BOND_GOV": -10}, A))
+
+
+def test_classify_risk():
+    n = len(pc.QUESTIONNAIRE)
+    assert pc.classify_risk(pc.risk_score([0] * n)) == "low"
+    assert pc.classify_risk(pc.risk_score([3] * n)) == "high"
+    assert pc.classify_risk(pc.risk_score([1, 2, 1, 2, 1, 2])) == "medium"
+
+
+def test_risk_score_validation():
+    for bad in ([0], [0, 0, 0, 0, 0, 4]):
+        try:
+            pc.risk_score(bad)
+        except ValueError:
+            continue
+        raise AssertionError("ควร raise ValueError")
+
+
+def test_monte_carlo():
+    t, final = pc.monte_carlo(6, 10, 100_000, 5_000, 10)
+    assert len(t) == 11 and len(final) == 2000
+    assert (t["p10"] <= t["p50"]).all() and (t["p50"] <= t["p90"]).all()
+    assert t.loc[0, "p50"] == 100_000
+    t2, _ = pc.monte_carlo(6, 10, 100_000, 5_000, 10)
+    assert np.allclose(t["p50"], t2["p50"])  # seed คงที่
+    z, _ = pc.monte_carlo(0.0001, 0.0001, 1000, 0, 5)
+    assert abs(z.loc[5, "p50"] - 1000) < 1
+
+
+if __name__ == "__main__":
+    fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for f in fns:
+        f()
+        print("PASS", f.__name__)
+    print(f"{len(fns)} tests passed")

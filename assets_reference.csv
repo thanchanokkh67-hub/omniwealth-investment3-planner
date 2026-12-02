@@ -1,0 +1,19 @@
+﻿asset_id,name_th,name_en,group,category,dedupe_group,corr_class,exp_return,volatility,liquidity,min_horizon_years,min_invest_thb,max_weight_pct,pros,cons,source_hint
+DERIV,อนุพันธ์ (Futures/Options/Forward),Derivatives,financial,derivative,derivative,deriv,8.0,35,4,0.5,10000,5,ใช้ป้องกันความเสี่ยงได้ และมีเลเวอเรจ,ขาดทุนได้มากกว่าเงินลงทุน ซับซ้อน,TFEX / SET
+BOND_GOV,พันธบัตรรัฐบาล,Government Bond,financial,fixed_income,bond_gov,bond,2.5,3,4,1.0,1000,100,ความเสี่ยงเครดิตต่ำ ดอกเบี้ยแน่นอน,ผลตอบแทนต่ำ เสี่ยงเมื่อดอกเบี้ยขึ้น,ThaiBMA / ธปท.
+BOND_CORP,หุ้นกู้เอกชน,Corporate Bond,financial,fixed_income,bond_corp,bond,4.2,6,3,2.0,100000,30,ดอกเบี้ยสูงกว่าพันธบัตร,ความเสี่ยงด้านเครดิต สภาพคล่องต่ำกว่า,ThaiBMA / SEC
+EQ_TH,หุ้นสามัญไทย,Thai Equity,financial,equity,eq_th,equity,7.0,18,5,5.0,1000,100,ได้ทั้งส่วนต่างราคาและเงินปันผล,ผันผวนตามตลาดและเศรษฐกิจ,SET
+EQ_GL,หุ้นต่างประเทศ,Global Equity,financial,equity,eq_gl,equity,9.0,17,5,5.0,1000,100,กระจายความเสี่ยงข้ามประเทศ,เสี่ยงอัตราแลกเปลี่ยน,SET / ตลาดต่างประเทศ
+FUND_EQ,กองทุนรวมหุ้น,Equity Mutual Fund,financial,mutual_fund,fund_eq,equity,7.5,17,4,5.0,1,100,ผู้จัดการกองทุนบริหารให้ เริ่มลงทุนด้วยเงินน้อย,มีค่าธรรมเนียม ผันผวนตามตลาดหุ้น,SEC / AIMC
+FUND_BOND,กองทุนรวมตราสารหนี้,Bond Mutual Fund,financial,mutual_fund,fund_bond,bond,3.0,3,4,1.0,1,100,ผันผวนต่ำ กระจายการลงทุนในตราสารหนี้,ผลตอบแทนไม่แน่นอน มีค่าธรรมเนียม,SEC / AIMC
+FUND_MIX,กองทุนรวมผสม,Mixed Mutual Fund,financial,mutual_fund,fund_mix,mixed,5.0,9,4,3.0,1,100,กระจายทั้งหุ้นและตราสารหนี้ในกองเดียว,ผลตอบแทนไม่โดดเด่นเมื่อตลาดขึ้นแรง,SEC / AIMC
+RE,อสังหาริมทรัพย์ (ที่ดิน/บ้าน/คอนโด),Real Estate,both,real_estate,real_estate,realasset,5.0,10,1,7.0,1000000,30,ได้ค่าเช่าและมูลค่าทรัพย์สินเพิ่มขึ้นได้,ใช้เงินลงทุนสูง ขายยาก,กรมที่ดิน / ธนาคารแห่งประเทศไทย
+CRYPTO_BTC,Bitcoin,Bitcoin,both,crypto,crypto,crypto,25.0,60,4,4.0,100,15,โอกาสผลตอบแทนสูง ซื้อขายได้ตลอด 24 ชม.,ผันผวนรุนแรง ความเสี่ยงด้านกฎหมายและความปลอดภัย,ก.ล.ต. / ผู้ให้บริการแลกเปลี่ยน
+CRYPTO_ETH,Ethereum,Ethereum,both,crypto,crypto,crypto,25.0,75,4,4.0,100,15,มีระบบนิเวศ Smart Contract,ผันผวนสูงกว่า Bitcoin,ก.ล.ต. / ผู้ให้บริการแลกเปลี่ยน
+GOLD_BAR,ทองคำแท่ง,Gold Bar,alternative,commodity,gold,commodity,6.0,15,4,3.0,10000,20,หลบภัยในช่วงตลาดผันผวน,ไม่มีผลตอบแทนประจำ ต้องเก็บรักษา,สมาคมค้าทองคำ
+GOLD_ORN,ทองรูปพรรณ,Gold Ornament,alternative,commodity,gold,commodity,4.5,15,3,3.0,10000,20,ใช้สวมใส่ได้และมีมูลค่า,ค่ากำเหน็จทำให้ต้นทุนสูง,สมาคมค้าทองคำ
+GOLD_FUND,กองทุนทองคำ,Gold Fund,alternative,commodity,gold,commodity,5.5,15,4,3.0,1,20,ซื้อง่าย ไม่ต้องเก็บรักษา,มีค่าธรรมเนียม เสี่ยงอัตราแลกเปลี่ยน,SEC / AIMC
+OIL,น้ำมัน (ตราสาร/กองทุนอ้างอิงราคา),Crude Oil,alternative,commodity,oil,commodity,3.0,30,4,1.0,1000,5,ป้องกันเงินเฟ้อได้บางช่วง,ราคาผันผวนตามเศรษฐกิจและภูมิรัฐศาสตร์,TFEX / ตลาดโลก
+AMULET,พระเครื่อง,Amulets,alternative,collectible,amulet,collectible,5.0,25,2,5.0,1000,5,บางรุ่นมีมูลค่าเพิ่มตามความนิยม,ต้องพิสูจน์ความแท้ ตลาดเฉพาะกลุ่ม,ตลาดพระเครื่อง / ผู้เชี่ยวชาญ
+WATCH,นาฬิกาสะสม,Collectible Watches,alternative,collectible,watch,collectible,6.0,15,2,5.0,50000,5,แบรนด์/รุ่นที่หายากรักษามูลค่าได้,ราคาขึ้นกับความนิยม ขายยาก,ตลาดนาฬิกามือสอง / ผู้ประมูล
+JEWEL,เพชร อัญมณี และเครื่องประดับ,Jewelry,alternative,collectible,jewel,collectible,3.0,12,2,5.0,20000,5,เก็บมูลค่าและสวมใส่ได้,ส่วนต่างราคาซื้อ-ขายสูง ต้องมีใบรับรอง,GIA / สถาบันอัญมณี
