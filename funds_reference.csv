@@ -1,0 +1,14 @@
+ticker,name,asset_class,region,currency,yahoo_symbol,expense_ratio,exp_return,volatility
+VOO,Vanguard S&P 500 ETF,Equity,US,USD,VOO,0.0003,0.085,0.16
+QQQ,Invesco QQQ Trust (Nasdaq-100),Equity,US,USD,QQQ,0.0020,0.105,0.21
+VT,Vanguard Total World Stock ETF,Equity,Global,USD,VT,0.0006,0.080,0.15
+VEA,Vanguard FTSE Developed Markets ETF,Equity,Developed ex-US,USD,VEA,0.0005,0.070,0.16
+VWO,Vanguard FTSE Emerging Markets ETF,Equity,Emerging,USD,VWO,0.0008,0.075,0.20
+SET,SET Index (Thailand),Equity,Thailand,THB,^SET.BK,0.0000,0.060,0.15
+BND,Vanguard Total Bond Market ETF,Bond,US,USD,BND,0.0003,0.040,0.05
+AGG,iShares Core US Aggregate Bond ETF,Bond,US,USD,AGG,0.0003,0.040,0.05
+VNQ,Vanguard Real Estate ETF,REIT,US,USD,VNQ,0.0013,0.070,0.19
+GLD,SPDR Gold Shares,Gold,Global,USD,GLD,0.0040,0.045,0.15
+BTC,Bitcoin,Crypto,Global,USD,BTC-USD,0.0000,0.150,0.65
+ETH,Ethereum,Crypto,Global,USD,ETH-USD,0.0000,0.150,0.80
+USDTHB,USD/THB Exchange Rate,FX,Global,THB,THB=X,0.0000,0.000,0.07
